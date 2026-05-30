@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>약사고등학교 발표 도우미</title>
+    <!-- Google Fonts: Outfit & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for Modern SVG Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 배경 장식용 흐린 네온 원들 (Blur Orbs for Premium Glassmorphism) -->
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+
+        <!-- 헤더 영역 -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="school-badge">YS</div>
+                <div class="title-group">
+                    <h1>약사고등학교 <span>발표 도우미</span></h1>
+                    <p class="subtitle">YAKSA HIGH SCHOOL PRESENTATION HELPER</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="clock-card">
+                    <i data-lucide="clock"></i>
+                    <span id="current-time">00:00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="app-main">
+            <!-- 좌측: 핵심 기능 대시보드 (추첨 및 타이머) -->
+            <section class="dashboard-section">
+                <!-- 랜덤 발표자 추첨 카드 -->
+                <div class="card lottery-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="sparkles" class="text-accent"></i>
+                            <h2>발표자 랜덤 추첨</h2>
+                        </div>
+                        <span class="badge" id="pool-counter">대기 0명 / 전체 0명</span>
+                    </div>
+                    
+                    <div class="card-body lottery-body">
+                        <!-- 롤링 스크린 -->
+                        <div class="rolling-display" id="rolling-display">
+                            <div class="rolling-placeholder">준비 완료</div>
+                        </div>
+
+                        <!-- 추첨 옵션 및 제어 -->
+                        <div class="lottery-controls">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="exclude-checked" checked>
+                                <span class="checkbox-box"></span>
+                                <span class="checkbox-label">이미 뽑힌 사람 제외하기</span>
+                            </label>
+                            
+                            <button id="btn-draw" class="btn btn-primary btn-lg ripple">
+                                <i data-lucide="shuffle"></i>
+                                <span>추첨하기</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 발표 타이머 카드 -->
+                <div class="card timer-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="hourglass" class="text-timer"></i>
+                            <h2>발표 타이머</h2>
+                        </div>
+                        <div class="timer-presets">
+                            <button class="btn btn-sm btn-outline-timer" data-time="60">1분</button>
+                            <button class="btn btn-sm btn-outline-timer" data-time="180">3분</button>
+                            <button class="btn btn-sm btn-outline-timer" data-time="300">5분</button>
+                        </div>
+                    </div>
+
+                    <div class="card-body timer-body">
+                        <!-- 타이머 숫자 표시 -->
+                        <div class="timer-display" id="timer-display">
+                            <span id="timer-minutes">03</span>
+                            <span class="timer-colon">:</span>
+                            <span id="timer-seconds">00</span>
+                        </div>
+
+                        <!-- 커스텀 시간 조절 및 제어 버튼 -->
+                        <div class="timer-controls">
+                            <div class="custom-time-setter">
+                                <button class="btn btn-icon btn-outline" id="timer-minus-min" title="1분 감소">
+                                    <i data-lucide="minus"></i>
+                                </button>
+                                <span class="setter-label">분 설정</span>
+                                <button class="btn btn-icon btn-outline" id="timer-plus-min" title="1분 증가">
+                                    <i data-lucide="plus"></i>
+                                </button>
+                            </div>
+
+                            <div class="timer-action-buttons">
+                                <button id="btn-timer-reset" class="btn btn-outline-danger">
+                                    <i data-lucide="rotate-ccw"></i>
+                                    <span>초기화</span>
+                                </button>
+                                <button id="btn-timer-toggle" class="btn btn-timer btn-lg">
+                                    <i data-lucide="play" id="timer-toggle-icon"></i>
+                                    <span id="timer-toggle-text">시작</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 우측: 명단 및 학급 관리 패널 -->
+            <aside class="sidebar-section">
+                <!-- 학급 프리셋 카드 -->
+                <div class="card preset-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="folder-heart" class="text-preset"></i>
+                            <h2>학급 프리셋 관리</h2>
+                        </div>
+                    </div>
+                    <div class="card-body preset-body">
+                        <div class="preset-selector-group">
+                            <select id="preset-select" class="custom-select">
+                                <option value="">학급 선택...</option>
+                            </select>
+                            <button id="btn-delete-preset" class="btn btn-icon btn-outline-danger" title="선택된 학급 삭제">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+                        <div class="preset-save-group">
+                            <input type="text" id="preset-name-input" class="custom-input" placeholder="예: 1학년 3반">
+                            <button id="btn-save-preset" class="btn btn-preset">
+                                <i data-lucide="save"></i>
+                                <span>저장</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 명단 입력 및 제외 명단 카드 -->
+                <div class="card student-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="users" class="text-student"></i>
+                            <h2>학생 명단 입력</h2>
+                        </div>
+                        <button id="btn-clear-list" class="btn btn-xs btn-outline-danger">전체 비우기</button>
+                    </div>
+                    <div class="card-body student-body">
+                        <textarea id="student-textarea" class="custom-textarea" placeholder="학생 이름을 쉼표(,) 또는 엔터(줄바꿈)로 구분하여 입력하세요.&#10;예: 김철수, 이영희, 박민수, 1번, 2번, 3번..."></textarea>
+                        
+                        <!-- 뽑힌 명단 (히스토리) -->
+                        <div class="drawn-list-section">
+                            <div class="drawn-list-header">
+                                <span>뽑힌 학생 명단</span>
+                                <button id="btn-reset-pool" class="btn btn-xs btn-outline-preset" title="추첨 대상에 다시 포함">대상 리셋</button>
+                            </div>
+                            <div class="drawn-chips-container" id="drawn-chips-container">
+                                <!-- 여기에 뽑힌 사람들의 칩이 들어감 -->
+                                <div class="empty-drawn-tip">아직 뽑힌 사람이 없습니다.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 푸터 -->
+        <footer class="app-footer">
+            <p>© 2026 약사고등학교 발표 도우미. All Rights Reserved. Designed for high school classrooms.</p>
+        </footer>
+    </div>
+
+    <!-- 대형 당첨자 발표 팝업 모달 -->
+    <div class="modal-overlay" id="winner-modal">
+        <div class="modal-card">
+            <!-- 축하 데코레이션 네온 원 -->
+            <div class="modal-glow"></div>
+            
+            <div class="modal-header">
+                <i data-lucide="party-popper" class="modal-icon animate-bounce"></i>
+                <h3>오늘의 발표자!</h3>
+            </div>
+            
+            <div class="modal-body">
+                <div class="winner-name-container">
+                    <span id="winner-name">홍길동</span>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="btn-close-modal" class="btn btn-primary btn-lg">확인 (닫기)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

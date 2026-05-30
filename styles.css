@@ -1,0 +1,992 @@
+/* ==========================================================================
+   약사고등학교 발표 도우미 - Premium Style Sheets
+   Theme: Deep Navy / Dark Charcoal Glassmorphism
+   ========================================================================== */
+
+/* 1. 디자인 시스템 토큰 & 초기화 */
+:root {
+    --bg-color: #080C16;
+    --card-bg: rgba(16, 23, 42, 0.65);
+    --card-bg-hover: rgba(22, 32, 58, 0.85);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-border-focus: rgba(56, 189, 248, 0.3);
+    
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --text-dark: #475569;
+    
+    /* 기능별 컬러 포인트 */
+    --accent: #38BDF8; /* 스카이 블루 (추첨용) */
+    --accent-hover: #0EA5E9;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    
+    --timer-color: #10B981; /* 에메랄드 그린 (타이머용) */
+    --timer-hover: #059669;
+    --timer-glow: rgba(16, 185, 129, 0.25);
+    
+    --preset-color: #8B5CF6; /* 바이올렛 (프리셋용) */
+    --preset-hover: #7C3AED;
+    --preset-glow: rgba(139, 92, 246, 0.25);
+    
+    --danger-color: #F43F5E; /* 로즈 레드 (위험/초기화용) */
+    --danger-hover: #E11D48;
+    --danger-glow: rgba(244, 63, 94, 0.25);
+    
+    --input-bg: rgba(8, 12, 22, 0.8);
+    --input-border: rgba(255, 255, 255, 0.1);
+    
+    /* 트랜지션 & 모서리 반경 */
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Noto Sans KR', 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.5;
+}
+
+/* 2. 백그라운드 네온 오브 장식 (Orbs) */
+.app-container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    top: -10%;
+    left: -10%;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--preset-color) 0%, transparent 70%);
+    bottom: -15%;
+    right: -10%;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--timer-color) 0%, transparent 70%);
+    top: 40%;
+    left: 45%;
+}
+
+/* 3. 헤더 레이아웃 */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    margin-bottom: 2rem;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.school-badge {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--preset-color) 100%);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 16px rgba(56, 189, 248, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.title-group h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.title-group h1 span {
+    background: linear-gradient(90deg, var(--accent), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 0.75rem;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-top: 0.1rem;
+}
+
+.clock-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.clock-card i {
+    color: var(--accent);
+    width: 18px;
+    height: 18px;
+}
+
+.clock-card span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text-main);
+}
+
+/* 4. 레이아웃 그리드 (반응형) */
+.app-main {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    flex: 1;
+}
+
+.dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* 5. 카드 공통 스타일 (Glassmorphism) */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.card-title i {
+    width: 20px;
+    height: 20px;
+}
+
+.card-title h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.card-body {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+/* 6. 공통 컴포넌트: 버튼 & 인풋 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    outline: none;
+    user-select: none;
+}
+
+.btn:active {
+    transform: scale(0.96);
+    box-shadow: var(--button-active-shadow);
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: var(--radius-md);
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+}
+
+.btn-xs {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+    border-radius: 6px;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    padding: 0;
+}
+
+/* 버튼별 색상 스타일 */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, #0EA5E9 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--accent-glow);
+}
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-timer {
+    background: linear-gradient(135deg, var(--timer-color) 0%, var(--timer-hover) 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--timer-glow);
+}
+.btn-timer:hover {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-preset {
+    background: linear-gradient(135deg, var(--preset-color) 0%, var(--preset-hover) 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px var(--preset-glow);
+}
+.btn-preset:hover {
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+}
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-outline-timer {
+    background: transparent;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--timer-color);
+}
+.btn-outline-timer:hover, .btn-outline-timer.active {
+    background: var(--timer-color);
+    color: #fff;
+    box-shadow: 0 4px 10px var(--timer-glow);
+}
+
+.btn-outline-danger {
+    background: transparent;
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    color: var(--danger-color);
+}
+.btn-outline-danger:hover {
+    background: var(--danger-color);
+    color: #fff;
+    box-shadow: 0 4px 10px var(--danger-glow);
+}
+
+.btn-outline-preset {
+    background: transparent;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: var(--preset-color);
+}
+.btn-outline-preset:hover {
+    background: var(--preset-color);
+    color: #fff;
+    box-shadow: 0 4px 10px var(--preset-glow);
+}
+
+/* 폼 인풋 스타일 */
+.custom-input {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    padding: 0.6rem 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+.custom-input:focus {
+    border-color: var(--preset-color);
+    box-shadow: 0 0 10px var(--preset-glow);
+}
+
+.custom-textarea {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    padding: 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: none;
+    outline: none;
+    transition: var(--transition-smooth);
+    min-height: 180px;
+    width: 100%;
+}
+.custom-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.custom-select {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    padding: 0.6rem 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 36px;
+}
+.custom-select:focus {
+    border-color: var(--preset-color);
+}
+
+/* 체크박스 커스텀 */
+.custom-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+.custom-checkbox input {
+    display: none;
+}
+.checkbox-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--input-border);
+    border-radius: 6px;
+    display: inline-block;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+.custom-checkbox input:checked + .checkbox-box {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.custom-checkbox input:checked + .checkbox-box::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    top: 2px;
+    left: 6px;
+    transform: rotate(45deg);
+}
+.checkbox-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.custom-checkbox:hover .checkbox-box {
+    border-color: var(--accent);
+}
+
+/* 배지 */
+.badge {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    padding: 0.3rem 0.75rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* 7. 랜덤 발표자 추첨 관련 세부 UI */
+.lottery-card {
+    flex: 1;
+}
+
+.lottery-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+/* 롤링 디스플레이 스크린 */
+.rolling-display {
+    height: 220px;
+    background: linear-gradient(180deg, rgba(8, 12, 22, 0.9) 0%, rgba(13, 20, 38, 0.9) 100%);
+    border: 2px solid rgba(56, 189, 248, 0.15);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.rolling-display::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 30px rgba(56, 189, 248, 0.08);
+    pointer-events: none;
+}
+
+.rolling-placeholder {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    animation: pulse 2s infinite;
+}
+
+/* 롤링 중인 이름 효과 */
+.rolling-active {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent-glow);
+    animation: rollingZoom 0.1s ease-in-out infinite alternate;
+}
+
+.lottery-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lottery-controls #btn-draw {
+    flex: 1;
+    max-width: 300px;
+}
+
+/* 8. 타이머 관련 세부 UI */
+.timer-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.timer-display {
+    font-family: 'Outfit', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--timer-color);
+    text-shadow: 0 0 25px var(--timer-glow);
+    letter-spacing: -2px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    user-select: none;
+    transition: var(--transition-smooth);
+}
+
+.timer-colon {
+    animation: blink 1s step-end infinite;
+}
+
+.timer-controls {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.custom-time-setter {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card-border);
+}
+
+.setter-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    min-width: 50px;
+    text-align: center;
+}
+
+.timer-action-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.timer-action-buttons #btn-timer-toggle {
+    flex: 1;
+    max-width: 180px;
+}
+
+/* 타이머 긴급 경고 상태 (10초 미만 또는 만료) */
+.timer-danger {
+    color: var(--danger-color) !important;
+    text-shadow: 0 0 25px var(--danger-glow) !important;
+}
+
+.timer-danger .timer-colon {
+    animation: none;
+}
+
+.timer-blink {
+    animation: textBlink 0.5s step-end infinite alternate;
+}
+
+/* 9. 사이드바 세부 UI (프리셋 & 학생 명단) */
+.preset-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.preset-selector-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.preset-selector-group .custom-select {
+    flex: 1;
+}
+
+.preset-save-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.preset-save-group .custom-input {
+    flex: 1;
+}
+
+.student-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.drawn-list-section {
+    border-top: 1px solid var(--card-border);
+    padding-top: 1rem;
+}
+
+.drawn-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.drawn-list-header span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.drawn-chips-container {
+    background: rgba(8, 12, 22, 0.5);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    min-height: 100px;
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-content: flex-start;
+}
+
+/* 스크롤바 커스텀 */
+.drawn-chips-container::-webkit-scrollbar, .custom-textarea::-webkit-scrollbar {
+    width: 6px;
+}
+.drawn-chips-container::-webkit-scrollbar-thumb, .custom-textarea::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+.drawn-chips-container::-webkit-scrollbar-thumb:hover, .custom-textarea::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.empty-drawn-tip {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 80px;
+    font-weight: 500;
+}
+
+/* 뽑힌 사람 칩 */
+.drawn-chip {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent);
+    padding: 0.25rem 0.6rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.drawn-chip button {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    opacity: 0.6;
+    transition: var(--transition-smooth);
+}
+
+.drawn-chip button:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* 10. 대형 당첨자 발표 모달 (Modal) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 13, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: radial-gradient(circle at top, rgba(22, 32, 58, 0.95) 0%, rgba(16, 23, 42, 0.95) 100%);
+    border: 2px solid rgba(56, 189, 248, 0.3);
+    width: 90%;
+    max-width: 600px;
+    padding: 3rem 2rem;
+    border-radius: 30px;
+    box-shadow: 0 25px 60px rgba(56, 189, 248, 0.25);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.8) translateY(50px);
+    transition: var(--transition-bounce);
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+.modal-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 70%);
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+
+.modal-header h3 {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.winner-name-container {
+    margin: 2.5rem 0;
+    padding: 1.5rem;
+    background: rgba(8, 12, 22, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 4px 15px rgba(0,0,0,0.5);
+}
+
+#winner-name {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(56, 189, 248, 0.8),
+                 0 0 60px rgba(56, 189, 248, 0.4);
+    letter-spacing: -1px;
+    display: inline-block;
+    animation: pulseGlow 1.5s infinite alternate;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+}
+
+.modal-footer button {
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+/* 11. 푸터 */
+.app-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--card-border);
+    text-align: center;
+}
+
+.app-footer p {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* 12. 애니메이션 키프레임 */
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes textBlink {
+    0% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+@keyframes scaleIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 20px rgba(56, 189, 248, 0.8), 0 0 40px rgba(56, 189, 248, 0.4);
+    }
+    100% {
+        transform: scale(1.05);
+        text-shadow: 0 0 35px rgba(56, 189, 248, 1), 0 0 70px rgba(56, 189, 248, 0.6);
+    }
+}
+
+@keyframes rollingZoom {
+    0% { transform: scale(0.9); }
+    100% { transform: scale(1.08); }
+}
+
+.animate-bounce {
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0.8,0,1,1);
+    }
+    50% {
+        transform: translateY(-20%);
+        animation-timing-function: cubic-bezier(0,0,0.2,1);
+    }
+}
+
+/* 13. 반응형 미디어 쿼리 */
+@media (max-width: 1024px) {
+    .app-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar-section {
+        flex-direction: row;
+        align-items: stretch;
+    }
+    
+    .preset-card, .student-card {
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        padding: 1rem;
+    }
+    
+    .app-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+    
+    .header-right {
+        width: 100%;
+    }
+    
+    .clock-card {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .sidebar-section {
+        flex-direction: column;
+    }
+    
+    .timer-display {
+        font-size: 4rem;
+    }
+    
+    .timer-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .custom-time-setter {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .timer-action-buttons {
+        width: 100%;
+    }
+    
+    .timer-action-buttons #btn-timer-toggle {
+        max-width: none;
+    }
+    
+    .lottery-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .lottery-controls #btn-draw {
+        max-width: none;
+    }
+    
+    #winner-name {
+        font-size: 3.5rem;
+    }
+}
